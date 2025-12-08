@@ -1,5 +1,39 @@
 {% extends 'index.html' %}
 
 {% block form %}
-
-{% endblock %}
+<form action="/product" method="POST">
+    <label for="customer-name">客戶名稱：</label>
+    <input type="text" id="customer-name" name="customer-name" required><br><br>
+    <!-- 商品分類選擇 -->
+    <label for="product-category">商品分類：</label>
+    <select id="product-category" name="product-category" onchange="selectCategory()" required>
+        <option value="">請選擇</option>
+        <option value="主食">主食</option>
+        <option value="輕食">輕食</option>
+        <option value="點心">點心</option>
+        <option value="飲料">飲料</option>
+    </select><br><br>
+    <!-- 商品名稱 -->
+    <label for="product-name">商品名稱：</label>
+    <select id="product-name" name="product-name" onchange="selectProduct()" required>
+        <option value="">請選擇商品分類</option>
+    </select><br><br>
+    <label for="product-price">商品單價：</label>
+    <span id="product-price" name="product-price">0 元</span><br><br>
+    <label for="product-amount">商品數量：</label>
+    <input type="number" id="product-amount" name="product-amount" min="1" value="0" onchange="countTotal()" required><br><br>
+    <label for="product-total">商品小計：</label>
+    <input type="text" id="product-total" name="product-total" value="0" size="1" readonly>元<br><br>
+    <label for="product-date">日期：</label>
+    <input type="date" id="product-date" name="product-date" required><br><br>
+    <label for="product-status">商品狀態：</label>
+    <select id="product-status" name="product-status" >
+        <option value="已完成">已完成</option>
+        <option value="已付款">已付款</option>
+        <option value="未付款" selected>未付款</option>
+    </select><br><br>
+    <label for="product-note">備註：</label>
+    <textarea id="product-note" name="product-note" style="border: 2px inset gray;"></textarea><br><br>
+    <input type="submit" value="新增" id="add-button">
+</form>
+{% endblock%}
